@@ -12,7 +12,7 @@ license = "MIT"
 # When publishing, configure the source URL here
 
 [dependencies]
-# Runtime dependencies are vendored under src/vendor.
+# Runtime dependencies are vendored under src/dbml/vendor.
 
 [test_dependencies]
 busted = ">=2.0"

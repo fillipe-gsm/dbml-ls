@@ -5,15 +5,42 @@ A [Database Markup Language (DBML)](https://dbml.dbdiagram.io/home) language ser
 It is editor-agnostic and speaks the Language Server Protocol over stdin/stdout, so Neovim, VS Code, or any other LSP client can use it without an HTTP server or a socket.
 
 > [!WARNING]
-> This is still in open alpha and there is no user-friendly installation method other than cloning the repo and calling its `main.lua` file. Once it is better tested it will be published in something like LuaRocks.
+> This is still in open alpha. Install it from a checkout with LuaRocks as shown below until it is published on LuaRocks.
 
 ## Requirements
 
 - Lua 5.4+
+- [LuaRocks](https://luarocks.org/) for installation
+
+## Installation
+
+Install from LuaRocks (once published):
+
+```sh
+luarocks install dbml-ls
+```
+
+Or install directly from a checkout:
+
+```sh
+luarocks make
+```
+
+This installs the `dbml-ls` executable into your LuaRocks tree. Add
+`--local` to install into your user tree without root; in that case make
+sure your shell has the user tree's paths, for example with
+`eval "$(luarocks path)"`.
 
 ## Running
 
-After cloning the repo, from the project root, run:
+With `dbml-ls` installed, run it directly (LSP clients should use this as
+their `cmd`):
+
+```sh
+dbml-ls
+```
+
+From a checkout without installing, from the project root, run:
 
 ```sh
 lua src/main.lua
@@ -33,7 +60,7 @@ vim.api.nvim_create_autocmd("FileType", {
   callback = function(args)
     vim.lsp.start({
       name = "dbml-ls",
-      cmd = { "lua", "/absolute/path/to/dbml-ls/src/main.lua" },
+      cmd = { "dbml-ls" },
       root_dir = vim.fs.dirname(vim.api.nvim_buf_get_name(args.buf)),
     })
   end,
@@ -237,13 +264,16 @@ Rust, and Bash; add `dbml = true` to `enabled_filetypes` in
 ### Requirements
 
 - Lua 5.4
+- [LuaRocks](https://luarocks.org/) for installing/packaging the project;
+  `luarocks make` uses the checked-in rockspec.
 - [Lux](https://github.com/lumen-oss/lux) only if you want to use
   `lx test` / `lx run`. Running the server directly with `lua` needs no
   dependencies.
 
 ### Running
 
-From the project root:
+From a checkout, either install the `dbml-ls` executable with
+`luarocks make` and run `dbml-ls`, or run from the project root:
 
 ```sh
 lua src/main.lua
@@ -253,13 +283,15 @@ The server reads LSP messages from stdin and writes them to stdout.
 Nothing else is written to stdout. Set `DBML_LS_LOG=1` to log to stderr:
 
 ```sh
+DBML_LS_LOG=1 dbml-ls
 DBML_LS_LOG=1 lua src/main.lua
 ```
 
 > **Do not use `lx run` as the LSP `cmd`.** Lux writes a newline to
 > stdout before the process starts, which corrupts the protocol stream.
 > `lx run` is fine for manual poking (the server tolerates leading blank
-> lines), but clients should launch `lua src/main.lua` directly.
+> lines), but clients should launch `dbml-ls` (or `lua src/main.lua` in a
+> checkout) directly.
 
 
 ### Testing

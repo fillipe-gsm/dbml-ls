@@ -1,0 +1,12 @@
+#!/usr/bin/env lua
+-- Entrypoint installed by LuaRocks as `dbml-ls`.
+--
+-- Also works directly from a source checkout via `lua bin/dbml-ls`: when
+-- LuaRocks installs this script it adds the rock tree to package.path, so
+-- the repo-relative fallback below is simply ignored there.
+local info = debug.getinfo(1, "S")
+local script = (info and info.source or "@bin/dbml-ls"):sub(2)
+local script_dir = script:match("^(.*)[/\\]") or "."
+package.path = script_dir .. "/../src/?.lua;" .. script_dir .. "/../src/?/init.lua;" .. package.path
+
+require("dbml.cli").main()
