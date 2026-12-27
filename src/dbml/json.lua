@@ -6,7 +6,7 @@
 -- objects and empty arrays, so we expose explicit constructors here
 -- instead of scattering that detail throughout the codebase.
 
-local dkjson = require("vendor.dkjson")
+local dkjson = require("dbml.vendor.dkjson")
 
 local M = {}
 
