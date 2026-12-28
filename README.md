@@ -4,8 +4,7 @@ A [Database Markup Language (DBML)](https://dbml.dbdiagram.io/home) language ser
 
 It is editor-agnostic and speaks the Language Server Protocol over stdin/stdout, so Neovim, VS Code, or any other LSP client can use it without an HTTP server or a socket.
 
-> [!WARNING]
-> This is still in open alpha. Install it from a checkout with LuaRocks as shown below until it is published on LuaRocks.
+![Demo GIF showing the dbml-ls in action in neovim](./assets/simple_usage.gif)
 
 ## Requirements
 
@@ -14,13 +13,13 @@ It is editor-agnostic and speaks the Language Server Protocol over stdin/stdout,
 
 ## Installation
 
-Install from LuaRocks (once published):
+Install from LuaRocks:
 
 ```sh
 luarocks install dbml-ls
 ```
 
-Or install directly from a checkout:
+Or install directly from a `git clone` checkout:
 
 ```sh
 luarocks make
@@ -40,7 +39,7 @@ their `cmd`):
 dbml-ls
 ```
 
-From a checkout without installing, from the project root, run:
+If you cloned the repo, from the project root, run:
 
 ```sh
 lua src/main.lua
